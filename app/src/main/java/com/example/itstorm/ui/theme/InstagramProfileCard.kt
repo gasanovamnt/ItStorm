@@ -1,5 +1,6 @@
 package com.example.itstorm.ui.theme
 
+import android.graphics.Color.alpha
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,6 +23,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,11 +41,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.itstorm.MainViewModel
 import com.example.itstorm.R
 
 
 @Composable
-fun InstagramProfileCard() {
+fun InstagramProfileCard(viewModel: MainViewModel) {
+    val isFollowed = viewModel.isFollowing.observeAsState(false)
     Card(
         modifier = Modifier.padding(8.dp),
         shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp),
@@ -72,10 +80,16 @@ fun InstagramProfileCard() {
                 UserStatistics(title = "Followers", value = "436M")
                 UserStatistics(title = "Following", value = "76")
             }
-            Text(text = "Intagram", fontStyle = FontStyle.Italic, fontFamily = FontFamily.Cursive, fontWeight = FontWeight.Bold, fontSize = 32.sp)
+            Text(
+                text = "Intagram",
+                fontStyle = FontStyle.Italic,
+                fontFamily = FontFamily.Cursive,
+                fontWeight = FontWeight.Bold,
+                fontSize = 32.sp
+            )
             Text(text = "#YoursToMake", fontSize = 14.sp)
             Text(text = "www.facebook.com/emotional_health", fontSize = 14.sp)
-            Button(onClick = {}, shape = RoundedCornerShape(4.dp)) { Text("Follow") }
+            FollowButton(isFollowed.value) {viewModel.changeFollowingStatus()}
         }
 
     }
@@ -99,14 +113,29 @@ private fun UserStatistics(
     }
 }
 
-@Preview
 @Composable
-fun PreviewCardLight() {
-    ItStormTheme(darkTheme = false) { InstagramProfileCard() }
+private fun FollowButton(
+    isFollowed: Boolean,
+    clickListener: () -> Unit
+){
+    Button(
+        onClick = { clickListener() },
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if(isFollowed){
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+            }
+            else{
+                MaterialTheme.colorScheme.primary
+            }
+        ),
+        shape = RoundedCornerShape(4.dp)
+    ) {
+        val text = if (isFollowed) {
+            "Unfollow"
+        } else {
+            "Follow"
+        }
+        Text(text = text)
+    }
 }
 
-@Preview
-@Composable
-fun PreviewCardDark() {
-    ItStormTheme(darkTheme = true) { InstagramProfileCard() }
-}

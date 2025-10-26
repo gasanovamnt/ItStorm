@@ -40,145 +40,147 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import com.example.itstorm.ui.theme.InstagramProfileCard
 
 @Preview
 @Composable
 fun MainScreen() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .padding(12.dp),
-        horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.Top
-    ) {
-        Spacer(modifier = Modifier.height(16.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "NYTIMES",
-                fontWeight = FontWeight.Medium,
-                color = Color.White,
-                fontSize = 28.sp,
-            )
-            Image(
-                painter = painterResource(R.drawable.ic_download_icon),
-                contentDescription = ""
-            )
-        }
-        var login by remember { mutableStateOf("") }
-        var password by remember { mutableStateOf("") }
-        var passwordVisible by remember { mutableStateOf(false) }
-        var loginError by remember { mutableStateOf("") }
-        var passwordErrors by remember { mutableStateOf(listOf<String>()) }
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                TextField(
-                    value = login,
-                    onValueChange = {
-                        login = it
-                        loginError = validateLogin(it)
-                    },
-                    label = { Text(text = "Логин", color = Color(0xFF676767)) },
-                    textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    isError = loginError.isNotEmpty(),
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Black,
-                        unfocusedContainerColor = Color.Black,
-                        disabledContainerColor = Color.Black,
-                        errorContainerColor = Color.Black,
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        cursorColor = Color.White,
-                        focusedIndicatorColor = if (loginError.isNotEmpty()) Color.Red else Color(0xFF343434),
-                        unfocusedIndicatorColor = if (loginError.isNotEmpty()) Color.Red else Color.Gray,
-                    )
-                )
-
-                if (loginError.isNotEmpty()) {
-                    Text(
-                        text = loginError,
-                        color = Color.Red,
-                        fontSize = 12.sp
-                    )
-                }
-                TextField(
-                    value = password,
-                    onValueChange = {
-                        password = it
-                        passwordErrors = validatePassword(it)
-                    },
-                    label = { Text(text = "Пароль", color = Color(0xFF676767)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
-                    singleLine = true,
-                    isError = passwordErrors.isNotEmpty(),
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else AsteriskPasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Icon(
-                                painter = painterResource(id = if (passwordVisible) R.drawable.ic_visibility_off else R.drawable.ic_trailing_icon),
-                                contentDescription = if (passwordVisible) "Скрыть пароль" else "Показать пароль",
-                                tint = Color.Unspecified
-                            )
-                        }
-                    },
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Black,
-                        unfocusedContainerColor = Color.Black,
-                        disabledContainerColor = Color.Black,
-                        errorContainerColor = Color.Black,
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        cursorColor = Color.White,
-                        focusedIndicatorColor = if (passwordErrors.isNotEmpty()) Color.Red else Color(0xFF343434),
-                        unfocusedIndicatorColor = if (passwordErrors.isNotEmpty()) Color.Red else Color.Gray,
-                    )
-                )
-
-                val firstPasswordError = passwordErrors.firstOrNull()
-                if (firstPasswordError != null) {
-                    Text(
-                        text = firstPasswordError,
-                        color = Color.Red,
-                        fontSize = 12.sp,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                val isFormValid = loginError.isEmpty() && passwordErrors.isEmpty() && login.isNotEmpty() && password.isNotEmpty()
-
-                Button(
-                    onClick = {},
-                    enabled = isFormValid,
-                    shape = RoundedCornerShape(4.dp),
-                    modifier = Modifier.align(Alignment.End),
-                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                        contentColor = Color.Black,
-                        disabledContainerColor = Color(0xFF676767),
-                        disabledContentColor = Color(0xFF343434)
-                    )
-                ) {
-                    Text(text = "ВОЙТИ")
-                }
-            }
-        }
-    }
+//    Column(
+//        modifier = Modifier
+//            .fillMaxSize()
+//            .background(Color.Black)
+//            .padding(12.dp),
+//        horizontalAlignment = Alignment.Start,
+//        verticalArrangement = Arrangement.Top
+//    ) {
+//        Spacer(modifier = Modifier.height(16.dp))
+//        Row(
+//            modifier = Modifier
+//                .fillMaxWidth(),
+//            verticalAlignment = Alignment.CenterVertically,
+//            horizontalArrangement = Arrangement.Center
+//        ) {
+//            Text(
+//                text = "NYTIMES",
+//                fontWeight = FontWeight.Medium,
+//                color = Color.White,
+//                fontSize = 28.sp,
+//            )
+//            Image(
+//                painter = painterResource(R.drawable.ic_download_icon),
+//                contentDescription = ""
+//            )
+//        }
+//        var login by remember { mutableStateOf("") }
+//        var password by remember { mutableStateOf("") }
+//        var passwordVisible by remember { mutableStateOf(false) }
+//        var loginError by remember { mutableStateOf("") }
+//        var passwordErrors by remember { mutableStateOf(listOf<String>()) }
+//
+//        Box(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .weight(1f),
+//            contentAlignment = Alignment.Center
+//        ) {
+//            Column(modifier = Modifier.fillMaxWidth()) {
+//                TextField(
+//                    value = login,
+//                    onValueChange = {
+//                        login = it
+//                        loginError = validateLogin(it)
+//                    },
+//                    label = { Text(text = "Логин", color = Color(0xFF676767)) },
+//                    textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+//                    modifier = Modifier.fillMaxWidth(),
+//                    singleLine = true,
+//                    isError = loginError.isNotEmpty(),
+//                    colors = TextFieldDefaults.colors(
+//                        focusedContainerColor = Color.Black,
+//                        unfocusedContainerColor = Color.Black,
+//                        disabledContainerColor = Color.Black,
+//                        errorContainerColor = Color.Black,
+//                        focusedTextColor = Color.White,
+//                        unfocusedTextColor = Color.White,
+//                        cursorColor = Color.White,
+//                        focusedIndicatorColor = if (loginError.isNotEmpty()) Color.Red else Color(0xFF343434),
+//                        unfocusedIndicatorColor = if (loginError.isNotEmpty()) Color.Red else Color.Gray,
+//                    )
+//                )
+//
+//                if (loginError.isNotEmpty()) {
+//                    Text(
+//                        text = loginError,
+//                        color = Color.Red,
+//                        fontSize = 12.sp
+//                    )
+//                }
+//                TextField(
+//                    value = password,
+//                    onValueChange = {
+//                        password = it
+//                        passwordErrors = validatePassword(it)
+//                    },
+//                    label = { Text(text = "Пароль", color = Color(0xFF676767)) },
+//                    modifier = Modifier.fillMaxWidth(),
+//                    textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+//                    singleLine = true,
+//                    isError = passwordErrors.isNotEmpty(),
+//                    visualTransformation = if (passwordVisible) VisualTransformation.None else AsteriskPasswordVisualTransformation(),
+//                    trailingIcon = {
+//                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+//                            Icon(
+//                                painter = painterResource(id = if (passwordVisible) R.drawable.ic_visibility_off else R.drawable.ic_trailing_icon),
+//                                contentDescription = if (passwordVisible) "Скрыть пароль" else "Показать пароль",
+//                                tint = Color.Unspecified
+//                            )
+//                        }
+//                    },
+//                    colors = TextFieldDefaults.colors(
+//                        focusedContainerColor = Color.Black,
+//                        unfocusedContainerColor = Color.Black,
+//                        disabledContainerColor = Color.Black,
+//                        errorContainerColor = Color.Black,
+//                        focusedTextColor = Color.White,
+//                        unfocusedTextColor = Color.White,
+//                        cursorColor = Color.White,
+//                        focusedIndicatorColor = if (passwordErrors.isNotEmpty()) Color.Red else Color(0xFF343434),
+//                        unfocusedIndicatorColor = if (passwordErrors.isNotEmpty()) Color.Red else Color.Gray,
+//                    )
+//                )
+//
+//                val firstPasswordError = passwordErrors.firstOrNull()
+//                if (firstPasswordError != null) {
+//                    Text(
+//                        text = firstPasswordError,
+//                        color = Color.Red,
+//                        fontSize = 12.sp,
+//                        modifier = Modifier.padding(top = 4.dp)
+//                    )
+//                }
+//
+//                Spacer(modifier = Modifier.height(16.dp))
+//
+//                val isFormValid = loginError.isEmpty() && passwordErrors.isEmpty() && login.isNotEmpty() && password.isNotEmpty()
+//
+//                Button(
+//                    onClick = {},
+//                    enabled = isFormValid,
+//                    shape = RoundedCornerShape(4.dp),
+//                    modifier = Modifier.align(Alignment.End),
+//                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+//                        containerColor = Color.White,
+//                        contentColor = Color.Black,
+//                        disabledContainerColor = Color(0xFF676767),
+//                        disabledContentColor = Color(0xFF343434)
+//                    )
+//                ) {
+//                    Text(text = "ВОЙТИ")
+//                }
+//            }
+//        }
+//    }
 }
 
 class AsteriskPasswordVisualTransformation : VisualTransformation {

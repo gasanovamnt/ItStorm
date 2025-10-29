@@ -89,7 +89,7 @@ fun InstagramProfileCard(viewModel: MainViewModel) {
             )
             Text(text = "#YoursToMake", fontSize = 14.sp)
             Text(text = "www.facebook.com/emotional_health", fontSize = 14.sp)
-            FollowButton(isFollowed.value) {viewModel.changeFollowingStatus()}
+            FollowButton(isFollowed) {viewModel.changeFollowingStatus()}
         }
 
     }
@@ -115,13 +115,13 @@ private fun UserStatistics(
 
 @Composable
 private fun FollowButton(
-    isFollowed: Boolean,
+    isFollowed: State<Boolean>,
     clickListener: () -> Unit
 ){
     Button(
         onClick = { clickListener() },
         colors = ButtonDefaults.buttonColors(
-            containerColor = if(isFollowed){
+            containerColor = if(isFollowed.value){
                 MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
             }
             else{
@@ -130,7 +130,7 @@ private fun FollowButton(
         ),
         shape = RoundedCornerShape(4.dp)
     ) {
-        val text = if (isFollowed) {
+        val text = if (isFollowed.value) {
             "Unfollow"
         } else {
             "Follow"

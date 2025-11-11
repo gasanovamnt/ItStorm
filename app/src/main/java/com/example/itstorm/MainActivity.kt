@@ -8,12 +8,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +42,7 @@ class MainActivity : ComponentActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(color = Color.Black),
+                    .background(color = MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.TopStart
             ) {
                 if (showSplash) {
@@ -54,17 +57,20 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun Test(viewModel: MainViewModel){
+private fun Test(viewModel: MainViewModel) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        val models = viewModel.models.observeAsState(listOf())
         LazyColumn {
-            item { Text("Title", color = Color.White, fontSize = 50.sp) }
-            items(10){
-                InstagramProfileCard(viewModel)
-            }
-            item{
-                Image(painter = painterResource(R.drawable.ic_trailing_icon), null)
-            }
-            items(200){
-                InstagramProfileCard(viewModel)
+            items(models.value) { model ->
+                InstagramProfileCard(
+                    model = model,
+                    onFollowedButtonClickListener = {viewModel.changeFollowingStatus(it)}
+                )
             }
         }
+    }
 }

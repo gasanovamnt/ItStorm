@@ -41,13 +41,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.itstorm.InstagramModel
 import com.example.itstorm.MainViewModel
 import com.example.itstorm.R
 
 
 @Composable
-fun InstagramProfileCard(viewModel: MainViewModel) {
-    val isFollowed = viewModel.isFollowing.observeAsState(false)
+fun InstagramProfileCard(model: InstagramModel, onFollowedButtonClickListener: (InstagramModel) -> Unit) {
+
+
     Card(
         modifier = Modifier.padding(8.dp),
         shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp),
@@ -81,15 +83,15 @@ fun InstagramProfileCard(viewModel: MainViewModel) {
                 UserStatistics(title = "Following", value = "76")
             }
             Text(
-                text = "Intagram",
+                text = "Intagram ${model.id}",
                 fontStyle = FontStyle.Italic,
                 fontFamily = FontFamily.Cursive,
                 fontWeight = FontWeight.Bold,
                 fontSize = 32.sp
             )
-            Text(text = "#YoursToMake", fontSize = 14.sp)
+            Text(text = "${model.title}", fontSize = 14.sp)
             Text(text = "www.facebook.com/emotional_health", fontSize = 14.sp)
-            FollowButton(isFollowed) {viewModel.changeFollowingStatus()}
+            FollowButton(isFollowed = model.isFollowed) {onFollowedButtonClickListener(model)}
         }
 
     }
@@ -115,13 +117,13 @@ private fun UserStatistics(
 
 @Composable
 private fun FollowButton(
-    isFollowed: State<Boolean>,
+    isFollowed: Boolean,
     clickListener: () -> Unit
 ){
     Button(
         onClick = { clickListener() },
         colors = ButtonDefaults.buttonColors(
-            containerColor = if(isFollowed.value){
+            containerColor = if(isFollowed){
                 MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
             }
             else{
@@ -130,7 +132,7 @@ private fun FollowButton(
         ),
         shape = RoundedCornerShape(4.dp)
     ) {
-        val text = if (isFollowed.value) {
+        val text = if (isFollowed) {
             "Unfollow"
         } else {
             "Follow"
